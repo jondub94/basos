@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.A.S.O.S.</title>
+<style>
+@font-face{font-family:"VT323";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+:root{
+  --g:#41ff5a; --g2:#2bd146; --gd:#155e22; --gdd:#0a2f12; --bg:#020c04;
+  --amber:#ffd84a; --red:#ff5c4d;
+  --glow:0 0 2px rgba(65,255,90,.9),0 0 8px rgba(65,255,90,.45),0 0 18px rgba(65,255,90,.18);
+  --mono:"VT323",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;overflow:hidden}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--g);font:24px/1.3 var(--mono);text-shadow:var(--glow)}
+*{font-weight:400!important;font-synthesis:none}
+b,strong{color:#b6ffbf}
+#crt{position:fixed;inset:18px;border-radius:28px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#0b2a10 0%,#041307 55%,#010602 100%);
+  box-shadow:0 0 0 10px #0d0f0c,0 0 0 13px #1d211b,0 0 60px rgba(65,255,90,.12),inset 0 0 120px rgba(0,0,0,.85)}
+#screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;animation:flicker 4s infinite;scrollbar-width:thin;scrollbar-color:var(--gd) transparent}
+.ov{position:absolute;inset:0;pointer-events:none;z-index:5}
+.scan{background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.28) 3px,transparent 4px)}
+.vig{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.roll{background:linear-gradient(to bottom,transparent 0,rgba(65,255,90,.05) 50%,transparent 100%);height:22%;inset:auto 0 auto 0;top:-25%;animation:roll 7s linear infinite}
+@keyframes roll{to{top:110%}}
+@keyframes flicker{0%,100%{opacity:1}47%{opacity:.985}50%{opacity:.955}53%{opacity:.99}78%{opacity:.975}}
+@keyframes blink{50%{opacity:0}}
+main{max-width:820px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .3em;line-height:1.1}
+h1{font-size:44px;letter-spacing:.1em}
+h2{font-size:34px}
+h3{font-size:28px}
+p{margin:.4em 0 .8em}
+b{font-weight:400;color:var(--g)}
+.muted{color:var(--g2);opacity:.85}
+.cur::after{content:"█";margin-left:.15em;animation:blink 1s steps(1) infinite}
+.card{background:transparent;border:2px solid var(--gd);border-radius:0;padding:18px;margin:0 0 18px}
+.card.missing{border-color:var(--red)}
+.err{color:var(--red);text-shadow:0 0 2px rgba(255,92,77,.9),0 0 8px rgba(255,92,77,.45);display:none;margin:.3em 0 0}
+.err::before{content:"! "}
+.card.missing .err{display:block}
+.progress{margin:0 0 18px}
+.progress .lbl{display:flex;justify-content:flex-start;gap:.5em;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+#plabel::after{content:" ·"}
+.bar{height:22px;border:2px solid var(--gd);background:var(--gdd);padding:2px}
+.bar i{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 8px rgba(65,255,90,.6);transition:width .3s}
+section{display:none}
+section.on{display:block}
+#bootlog{margin:0 0 16px;white-space:pre-wrap;font:inherit;font-size:20px;line-height:1.25;color:var(--g2);cursor:pointer;min-height:7.5em;word-break:break-word}
+label.f{display:block;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+input[type=text],textarea{width:100%;padding:10px 12px;border:2px solid var(--gd);border-radius:0;background:transparent;color:var(--g);font:inherit;text-shadow:var(--glow);caret-color:var(--g)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 10px rgba(65,255,90,.3)}
+button:focus-visible,.pill:focus-within{outline:2px dashed var(--g);outline-offset:2px}
+textarea{min-height:84px;resize:vertical}
+.btn{appearance:none;border:2px solid var(--g);background:transparent;color:var(--g);font:inherit;text-transform:uppercase;letter-spacing:.08em;padding:8px 22px;min-height:48px;border-radius:0;cursor:pointer;text-shadow:var(--glow);box-shadow:0 0 10px rgba(65,255,90,.3)}
+.btn::before{content:"▶ "}
+.btn.sec{border-color:var(--gd);box-shadow:none}
+.btn.sec::before{content:"◀ "}
+#restart::before,#copy::before,#savefile::before,#savepage::before{content:"> "}
+.btn:hover{background:var(--g);color:var(--bg);text-shadow:none}
+.btn.sec:hover{border-color:var(--g)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.nav .btn{flex:0 1 auto}
+/* scenarios */
+.sit{color:var(--g2);margin:0 0 10px}
+.opt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:2px solid var(--gd);margin:8px 0}
+.opt .t{flex:1 1 240px}
+.opt .t b{margin-right:6px}
+.tg{display:flex;gap:8px}
+.tg button{appearance:none;min-width:84px;min-height:48px;padding:4px 12px;border:2px solid var(--gd);background:transparent;color:var(--g);border-radius:0;font:inherit;text-shadow:var(--glow);cursor:pointer}
+.tg button:hover{border-color:var(--g)}
+.tg button{display:flex;align-items:center;gap:10px;border-color:transparent;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px}
+.tg .bx{flex:none;width:30px;height:30px;border:2px solid var(--g);box-shadow:0 0 6px rgba(65,255,90,.35);display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
+.tg button[aria-pressed=true] .bx::before{content:"X"}
+.tg button[data-k=L][aria-pressed=true] .bx{border-color:var(--red);color:var(--red);box-shadow:0 0 6px rgba(255,92,77,.45);text-shadow:0 0 2px rgba(255,92,77,.9),0 0 8px rgba(255,92,77,.45)}
+.tg button[data-k=L][aria-pressed=true]{color:var(--red);text-shadow:0 0 2px rgba(255,92,77,.9)}
+.tg button:hover{border-color:transparent}.tg button:hover .bx{background:rgba(65,255,90,.12)}
+.opt.isM{border-color:var(--g)}
+.opt.isL{border-style:dashed;border-color:var(--red)}
+/* likert */
+.q{padding:12px 0;border-top:2px dashed var(--gd)}
+.q:first-of-type{border-top:0}
+.q.missing{border:2px solid var(--red);padding:12px 10px;margin:4px 0}
+.q.missing p{color:var(--red);text-shadow:0 0 2px rgba(255,92,77,.9),0 0 8px rgba(255,92,77,.45)}
+.q p{margin:0 0 8px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pill{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--gd);cursor:pointer;background:transparent}
+.pill:hover{border-color:var(--g)}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill:has(input:checked){background:var(--g);border-color:var(--g);color:var(--bg);text-shadow:none}
+.pill:has(input:checked) b{color:var(--bg)}
+.ends{display:flex;justify-content:space-between;font-size:18px;color:var(--g2);opacity:.85;margin-top:4px}
+.konk{margin-top:12px}
+.konk label{display:block;margin-bottom:4px}
+.choice{display:grid;gap:8px}
+.choice .pill{justify-content:flex-start;padding:8px 14px;text-align:left}
+.choice .pill b{margin-right:8px}
+/* result */
+.big{display:grid;gap:16px}
+.rc{text-align:center}
+.smile{font-family:var(--mono);font-size:120px;line-height:1;margin:.1em 0;color:var(--g);letter-spacing:.05em}
+.pct{font-size:44px}
+.px{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 6px color-mix(in srgb,currentColor 55%,transparent))}
+.smile .px{width:150px;height:150px;margin:6px auto 10px}
+.rows .sm .px{width:34px;height:34px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.smile,.rows .sm{position:relative}
+.lv-g{color:var(--g)}
+.lv-a{color:var(--amber);text-shadow:0 0 2px rgba(255,216,74,.9),0 0 8px rgba(255,216,74,.45),0 0 18px rgba(255,216,74,.18)}
+.lv-r{color:var(--red);text-shadow:0 0 2px rgba(255,92,77,.9),0 0 8px rgba(255,92,77,.45),0 0 18px rgba(255,92,77,.18)}
+.verdict{margin:.4em 0 1em}
+#analys h3{margin-top:1em}
+.an{margin:.3em 0 .6em;padding-left:1.1em;list-style:none}
+.an li{margin:.35em 0;position:relative}
+.an li::before{content:"›";position:absolute;left:-1em}
+.rows{text-align:left;border-top:2px solid var(--gd);margin-top:10px}
+.rows div{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dashed var(--gd)}
+.rows .sm{width:2.4em;font-size:28px;flex:none}
+.rows .nm{flex:1;min-width:0}
+.note{color:var(--g2);text-align:center}
+#summary{min-height:260px;font-size:18px;line-height:1.25;white-space:pre;overflow:auto;background:rgba(0,0,0,.35)}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.ok{min-height:1.5em}
+/* status bar */
+#status{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:stretch;border-top:2px solid var(--gd);background:var(--gdd);font-size:20px;line-height:1.1}
+#status>*{padding:6px 12px;background:var(--gdd);white-space:nowrap}
+#status .mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;border-left:2px solid var(--gd);border-right:2px solid var(--gd)}
+#snd{appearance:none;border:0;border-left:2px solid var(--gd);color:var(--g);font:inherit;text-shadow:var(--glow);cursor:pointer;text-transform:uppercase}
+#snd:hover{background:var(--g);color:var(--bg);text-shadow:none}
+.scale.te{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale.te .pill{font-size:20px;padding:0 2px;text-align:center;overflow-wrap:anywhere;line-height:1}
+.teq-big{font-size:44px;line-height:1.1;margin:.2em 0 0}
+.teq-sub{margin:.1em 0 .4em}
+#teq-curve{display:block;width:100%;height:auto;margin:6px 0 10px;overflow:visible}
+#teq-curve text{font-family:inherit;fill:currentColor;stroke:none}
+.tnote{font-size:18px;color:var(--g2);opacity:.85;margin:.4em 0 .6em}
+.ref{border:2px dashed var(--gd);padding:12px;margin-top:14px;text-align:left}
+.ref h3{font-size:26px;margin:0 0 .4em}
+.ref .br{display:flex;align-items:center;gap:10px;padding:3px 0;border:0}
+.ref .br .l{flex:0 0 5.5em}
+.ref .br .tr{flex:1;min-width:0;height:18px;border:2px solid var(--gd);background:var(--gdd);padding:2px}
+.ref .br .tr i{display:block;height:100%;background:var(--g);box-shadow:0 0 6px rgba(65,255,90,.5)}
+.ref .br .v{flex:0 0 3em;text-align:right}
+.ref .cap{font-size:18px;color:var(--g2);margin:.5em 0 .3em}
+.ref p{margin:.3em 0 0}
+@media (max-width:600px){
+  .scale.te .pill{font-size:17px}
+  .teq-big{font-size:36px}
+  .ref .br .l{flex-basis:4.6em}
+  body{font-size:20px}
+  #crt{inset:8px;border-radius:14px;box-shadow:0 0 0 5px #0d0f0c,0 0 0 7px #1d211b,0 0 30px rgba(65,255,90,.12),inset 0 0 60px rgba(0,0,0,.85)}
+  h1{font-size:36px}h2{font-size:30px}h3{font-size:26px}
+  .card{padding:12px}
+  main{padding:14px 10px 120px}
+  .smile .px{width:104px;height:104px}.pct{font-size:36px}
+  #status{font-size:17px}
+  #status .mid{display:none}
+  #status>*{padding:4px 8px}
+  #clock{margin-left:auto}
+  #bootlog{font-size:15px;white-space:pre;overflow:hidden;min-height:0}
+  main{padding-bottom:70px}
+  .btn{padding:8px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #screen{animation:none}.roll{display:none}.cur::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="crt"><div id="screen">
+<main>
+  <div class="progress" id="progress" hidden>
+    <div class="lbl"><span id="plabel"></span><span id="ptitle"></span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+
+  <section id="s0" class="on">
+    <pre id="bootlog" aria-label="Startlogg"></pre>
+    <div class="card">
+      <h1 class="cur">B.A.S.O.S.</h1>
+      <p class="muted">Bedömning Av Sympati Och Styrning</p>
+      <p>Tack för att ni vill träffa mig! Ni har säkert en del frågor till mig, så jag har gjort några till er också. Två delar, ungefär 20 minuter. Det finns inga rätta svar att plugga in. Svara som det brukar vara, inte som det borde vara.</p>
+      <label class="f" for="f-name">Namn</label>
+      <input type="text" id="f-name" autocomplete="name">
+      <label class="f" for="f-role">Roll</label>
+      <input type="text" id="f-role" autocomplete="organization-title">
+      <label class="f" for="f-company">Företag</label>
+      <input type="text" id="f-company" autocomplete="organization">
+    </div>
+    <div class="nav"><span></span><button class="btn" id="start">Starta</button></div>
+  </section>
+
+  <section id="s1">
+    <div class="card">
+      <h2>Del 1.1 Scenarier</h2>
+      <p class="muted">Du är chef i varje situation nedan. Kryssa i rutan <b>Mest</b> vid det alternativ som är mest hjälpsamt och <b>Minst</b> vid det som är minst hjälpsamt. Ett kryss av varje per situation.</p>
+    </div>
+    <div id="scen"></div>
+    <div class="nav"><button class="btn sec" data-back>Tillbaka</button><button class="btn" data-next>Nästa</button></div>
+  </section>
+
+  <section id="s2">
+    <div class="card">
+      <h2>Del 1.2 Påståenden</h2>
+      <p class="muted">Hur väl stämmer det här in på dig? 1 = stämmer inte alls, 5 = stämmer helt.</p>
+    </div>
+    <div class="card" id="stm"></div>
+    <div class="nav"><button class="btn sec" data-back>Tillbaka</button><button class="btn" data-next>Nästa</button></div>
+  </section>
+
+  <section id="s3">
+    <div class="card">
+      <h2>Del 1.3 Empati (TEQ)</h2>
+      <p class="muted">Ett publicerat forskningstest. Hur ofta stämmer det här in på dig?</p>
+    </div>
+    <div class="card" id="teqq"></div>
+    <div class="nav"><button class="btn sec" data-back>Tillbaka</button><button class="btn" data-next>Nästa</button></div>
+  </section>
+
+  <section id="s4">
+    <div class="card">
+      <h2>Del 2 Arbetsgivartest</h2>
+      <p class="muted">Nu handlar det om hur det ser ut hos er. 1 = stämmer inte alls, 5 = stämmer helt. Frågorna med "Konkret" är frivilliga, men svar där hjälper oss att prata om det sen.</p>
+    </div>
+    <div id="emp"></div>
+    <div class="card" id="tv"></div>
+    <div class="nav"><button class="btn sec" data-back>Tillbaka</button><button class="btn" data-next>Se resultat</button></div>
+  </section>
+
+  <section id="s5">
+    <div class="big" id="res"></div>
+    <p class="note">Resultatet är ett samtalsunderlag, inte ett vetenskapligt test.</p>
+    <div class="card">
+      <h2>Kopiera resultat</h2>
+      <p>Skicka gärna det här till mig innan intervjun, så pratar vi om det där.</p>
+      <div class="row-btns"><button class="btn" id="copy">Kopiera resultat</button><button class="btn" id="savefile">Spara resultat</button><button class="btn" id="savepage">Spara svarssidan</button><button class="btn sec" id="restart">Börja om</button></div>
+      <div class="ok" id="copied" role="status"></div>
+      <textarea id="summary" readonly aria-label="Sammanfattning"></textarea>
+    </div>
+    <div class="nav"><button class="btn sec" data-back>Tillbaka</button><span></span></div>
+  </section>
+</main>
+</div>
+<div class="ov scan"></div><div class="ov vig"></div><div class="ov roll"></div>
+<div id="status"><span>B.A.S.O.S. v1.0</span><span class="mid">Svaren stannar hos dig tills du kopierar dem.</span><span id="clock"></span><button type="button" id="snd">LJUD: PÅ</button></div>
+</div>
+
+<script>
+"use strict";
+// ---- Smiley thresholds ----
+const T_GREAT = 85, T_GOOD = 70, T_MID = 50, T_LOW = 30;
+function smiley(pct){
+  if (pct >= T_GREAT) return ":D";
+  if (pct >= T_GOOD) return ":)";
+  if (pct >= T_MID) return ":|";
+  if (pct >= T_LOW) return ":(";
+  return "D:";
+}
+
+// ---- TEQ norm ----
+const TEQ_MEAN=44.54, TEQ_SD=7.70, TEQ_N=200;
+const TEQ_SRC="Spreng m.fl. (2009), studie 1: 200 universitetsstudenter i Toronto";
+const TEQ_LABELS=["Aldrig","Sällan","Ibland","Ofta","Alltid"];
+const TEQ = [
+ {id:"T1",r:false,t:"När någon annan är uppspelt brukar jag också bli uppspelt."},
+ {id:"T2",r:true,t:"Andra människors olyckor berör mig inte särskilt mycket."},
+ {id:"T3",r:false,t:"Det gör mig upprörd att se någon bli behandlad respektlöst."},
+ {id:"T4",r:true,t:"Jag förblir opåverkad när någon som står mig nära är glad."},
+ {id:"T5",r:false,t:"Jag tycker om att få andra att må bättre."},
+ {id:"T6",r:false,t:"Jag känner ömhet och omtanke för människor som har det sämre än jag."},
+ {id:"T7",r:true,t:"När en vän börjar prata om sina problem försöker jag styra samtalet mot något annat."},
+ {id:"T8",r:false,t:"Jag märker när andra är ledsna, även när de inte säger något."},
+ {id:"T9",r:false,t:"Jag känner mig i takt med andra människors stämningar."},
+ {id:"T10",r:true,t:"Jag känner inte medlidande med människor som själva orsakat sin allvarliga sjukdom."},
+ {id:"T11",r:true,t:"Jag blir irriterad när någon gråter."},
+ {id:"T12",r:true,t:"Jag är inte särskilt intresserad av hur andra mår."},
+ {id:"T13",r:false,t:"Jag får en stark lust att hjälpa när jag ser någon som är upprörd."},
+ {id:"T14",r:true,t:"När jag ser någon bli orättvist behandlad känner jag inte särskilt mycket medlidande."},
+ {id:"T15",r:true,t:"Jag tycker det är fånigt när folk gråter av glädje."},
+ {id:"T16",r:false,t:"När jag ser någon bli utnyttjad känner jag mig lite beskyddande mot hen."}
+];
+function erf(x){ const s=x<0?-1:1; x=Math.abs(x); const t=1/(1+0.3275911*x);
+  const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return s*y; }
+const normCDF = z => 0.5*(1+erf(z/Math.SQRT2));
+function teqPct(score){ return Math.max(1,Math.min(99,Math.round(100*normCDF((score-TEQ_MEAN)/TEQ_SD)))); }
+function teqScore(){ return TEQ.reduce((t,it)=>t+(it.r?4-st.te[it.id]:st.te[it.id]),0); }
+
+// ---- Data ----
+const SCEN = [
+ {id:"S1",title:"Han som blev tyst",sit:"En medarbetare som annars alltid snackar vid kaffemaskinen har varit tyst i två veckor och missat två deadlines. När du frågar säger han att allt är bra.",
+  o:{A:"Du tar en promenad med honom, säger att du märkt att något är annorlunda och att du gärna avlastar, utan att han behöver förklara varför.",B:"Du går igenom hans deadlines med honom och frågar vad som saknas för att han ska hinna.",C:"Du väntar en vecka till. Han vet var du finns och du vill inte tränga dig på.",D:"Du säger tydligt att deadlines måste hållas och att du förväntar dig en förbättring till nästa månad."},
+  best:"A",next:"B",worst:"C"},
+ {id:"S2",title:"Driftstoppet",sit:"En junior supporttekniker ändrade en inställning i fredags och kundernas inloggning låg nere i 40 minuter. Det är löst, och hen sa till själv. Hen ser väldigt skärrad ut.",
+  o:{A:"Du tackar för att hen sa till direkt och går tillsammans igenom vad som hände och hur det kan undvikas, utan att leta syndabock.",B:"Du säger att alla gör misstag och att hen ska släppa det, sen går ni vidare med veckan.",C:"Du inför direkt att alla ändringar i produktion måste godkännas av dig först.",D:"Du berättar om ett eget misstag från när du var ny och vad du lärde dig av det."},
+  best:"A",next:"D",worst:"C"},
+ {id:"S3",title:"Sjuk förälder",sit:"Det är en hektisk vecka med release på torsdag. En i teamet berättar efter ett möte att hens mamma är allvarligt sjuk och att hen är orolig för att inte räcka till.",
+  o:{A:"Du säger att familjen går före och att hen ska ta den ledighet som behövs, du löser resten av veckan med teamet.",B:"Du frågar vad hen själv behöver just nu och föreslår att ni tillsammans ser över vad som kan flyttas eller lämnas över.",C:"Du visar att du bryr dig, men säger att just den här veckan är kritisk och frågar om hen kan vara ledig efter torsdag.",D:"Du skickar en uppmuntrande rad, säger att hen ska höra av sig om något förändras och låter hen sköta sitt som vanligt."},
+  best:"B",next:"A",worst:"D"},
+ {id:"S4",title:"Konflikten",sit:"Två i teamet har börjat svara kort på varandras mejl, och i går suckade den ena högt när den andra pratade på teammötet. Resten av teamet märker det.",
+  o:{A:"Du pratar med dom var för sig först, för att höra hur var och en ser på det.",B:"Du sätter dig med båda och ber dom lösa det mellan sig före månadsskiftet.",C:"Du ändrar arbetsfördelningen så att dom slipper jobba ihop framöver.",D:"Du tar upp samarbete som tema på nästa teammöte, utan att nämna några namn."},
+  best:"A",next:"B",worst:"C"},
+ {id:"S5",title:"Öppen oenighet",sit:"På ett teammöte säger en erfaren medarbetare rakt ut att din plan för nya supportrutiner inte kommer att fungera. Flera tittar på dig.",
+  o:{A:"Du frågar vilka problem hen ser, skriver ner dem och säger att du vill fundera och återkomma.",B:"Du förklarar kort varför du valt upplägget och föreslår att ni tar diskussionen efter mötet.",C:"Du tackar för synpunkten, går vidare i agendan och tar det med hen i enrum efteråt.",D:"Du säger att beslutet redan är taget och att nu gäller det att få det att fungera."},
+  best:"A",next:"C",worst:"D"},
+ {id:"S6",title:"Vecka två",sit:"En nyanställd supporttekniker har under sin andra vecka gått igenom en massa system och verkar helt slut. Hen sa i går att hen \"inte fattar någonting\".",
+  o:{A:"Du säger att det är normalt att känna så i vecka två och bokar en kort avstämning varje dag nästa vecka.",B:"Du frågar vad som känns rörigast och plockar bort allt annat från hens tallrik tills vidare.",C:"Du sätter hen bredvid en erfaren kollega som får ansvar för upplärningen.",D:"Du ger hen en tydlig lista med de tre viktigaste sakerna att klara till nästa vecka."},
+  best:"B",next:"A",worst:"D"}
+];
+
+const EQ = [
+ {id:"E1",sub:0,r:false,t:"När någon i teamet reagerar starkt försöker jag först förstå vad som ligger bakom."},
+ {id:"E2",sub:0,r:false,t:"Jag märker oftast om någon inte mår bra, även när hen inte säger något."},
+ {id:"E3",sub:0,r:true,t:"Är ett beslut sakligt rätt lägger jag inte så mycket tid på hur det tas emot."},
+ {id:"E4",sub:1,r:false,t:"Har någon det tungt privat anpassar jag uppgifter eller tider utan att bli ombedd."},
+ {id:"E5",sub:1,r:false,t:"Jag tar mig tid att fråga hur folk mår, även när det är fullt upp."},
+ {id:"E6",sub:1,r:true,t:"Privata bekymmer får medarbetare i första hand lösa själva, jobbet behöver ändå bli gjort."},
+ {id:"E7",sub:2,r:false,t:"När något går snett kan jag hålla huvudet kallt och vara vänlig mot dom inblandade."},
+ {id:"E8",sub:2,r:false,t:"Jag kan ta emot kritik från teamet utan att bli defensiv."},
+ {id:"E9",sub:2,r:true,t:"När jag är stressad märks det ofta på tonen mot andra."}
+];
+const EQSUB = ["Perspektivtagande","Medkänsla i handling","Lugn under press"];
+
+const DIMS = [
+ {id:"2.1",name:"Tydliga förväntningar och prioriteringar",items:[
+  {id:"A1",r:false,t:"Nya i teamet får veta vad som förväntas av dem redan första veckan."},
+  {id:"A2",r:false,t:"När flera ärenden brådskar vet alla vilket som går först."},
+  {id:"A3",r:true,t:"Nyanställda får ofta gissa sig till vad som räknas som \"bra nog\"."}],
+  k:"Ett kritiskt driftstopp och ett vanligt användarärende kommer samtidigt. Hur prioriterar ni, och vem avgör?"},
+ {id:"2.2",name:"Rimlig arbetsbelastning och resurser",items:[
+  {id:"A4",r:false,t:"Ärendekön hinner normalt betas av inom ordinarie arbetstid."},
+  {id:"A5",r:false,t:"Teamet har de verktyg och behörigheter som behövs för att lösa ärenden."},
+  {id:"A6",r:true,t:"Övertid och jour förväntas utan att det planeras eller kompenseras."}],
+  k:"Hur många ärenden har en person i supporten ungefär öppna samtidigt, och hur ofta blir det övertid?"},
+ {id:"2.3",name:"Psykologisk trygghet",items:[
+  {id:"A7",r:false,t:"Man kan säga att man gjort fel utan att det används mot en."},
+  {id:"A8",r:false,t:"Det är okej att fråga om sådant som \"borde\" vara självklart."},
+  {id:"A9",r:true,t:"Det är klokast att hålla tyst om problem man ser hos chefen."}],
+  k:"Berätta om senaste gången någon i teamet gjorde ett misstag, till exempel en felaktig ändring i produktion. Vad hände sen?"},
+ {id:"2.4",name:"Självständighet med stöd",items:[
+  {id:"A10",r:false,t:"Medarbetare får själva välja hur de löser ett ärende, inom tydliga ramar."},
+  {id:"A11",r:false,t:"Som chef finns jag till hands när någon kör fast, utan att ta över."},
+  {id:"A12",r:true,t:"Som chef vill jag godkänna även små, vardagliga beslut."}],
+  k:"Vilka ändringar får en junior göra helt själv, och vilka kräver godkännande?"},
+ {id:"2.5",name:"Lärande och utveckling för juniorer",items:[
+  {id:"A13",r:false,t:"Nyanställda får en mentor eller fadder som har avsatt tid för dem."},
+  {id:"A14",r:false,t:"Det finns tid och budget för kurser eller certifieringar."},
+  {id:"A15",r:true,t:"Juniorer förväntas lära sig på egen hand mellan ärendena."}],
+  k:"Hur många 1:1-samtal hade senaste nyanställda under sin första månad?"},
+ {id:"2.6",name:"Rättvisa och nolltolerans mot kränkande särbehandling",items:[
+  {id:"A16",r:false,t:"Alla bedöms efter samma grunder, oavsett ålder, kön eller anställningstid."},
+  {id:"A17",r:false,t:"Alla anställda vet hur man anmäler kränkande särbehandling."},
+  {id:"A18",r:true,t:"Otrevliga kommentarer eller \"skämt\" får oftast passera utan följder."}],
+  k:"Om jag skulle uppleva kränkande särbehandling, vem vänder jag mig till och finns rutinen nedskriven?"}
+];
+const TV = [
+ {id:"V1",title:"En pressad vecka",A:"Vi prioriterar snabb leverans och lär oss efteråt.",B:"Vi skjuter på något så att juniorer hinner förstå och dokumentera."},
+ {id:"V2",title:"En junior fastnar på ett ärende",A:"Hen får försöka själv en stund, för att växa.",B:"Hen får hjälp direkt, så att användaren slipper vänta."},
+ {id:"V3",title:"Något går fel i produktion",A:"Vi stannar upp och går igenom vad som hände innan vi går vidare.",B:"Vi åtgärdar snabbt och tar genomgången i lugn och ro senare."}
+];
+
+const VERD_EQ = {
+ ":D":"Ett team skulle trivas hos dig.",
+ ":)":"Du är en chef folk vågar prata med, med lite utrymme att växa.",
+ ":|":"Varken eller. Det finns både bra och mindre bra sidor att prata om.",
+ ":(":"Det finns nog en del att jobba med när det gäller människorna.",
+ "D:":"Här finns en del att prata om. Kanske över en kaffe."
+};
+const VERD_AG = {
+ ":D":"Här skulle en junior kunna växa utan att tappa sömnen.",
+ ":)":"Ganska bra arbetsgivare, med någon eller några kanter att slipa.",
+ ":|":"Okej, men inte mer. Vi har saker att reda ut tillsammans.",
+ ":(":"Flera saker skaver. Bra att vi tar snacket innan jag börjar.",
+ "D:":"Här finns en del att prata om. Gärna ärligt och i god tid."
+};
+
+// ---- State ----
+function fresh(){ return {step:0,name:"",role:"",company:"",sc:{},lk:{},te:{},ko:{},tv:{}}; }
+let st = fresh();
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---- Build ----
+function likertHTML(id,text){
+  let h = `<div class="q" data-q="${id}"><p>${esc(text)}</p><div class="scale" role="radiogroup" aria-label="${esc(text)}">`;
+  for(let v=1;v<=5;v++){
+    h += `<label class="pill" for="${id}-${v}"><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${st.lk[id]===v?" checked":""}>${v}</label>`;
+  }
+  return h + `</div><div class="ends"><span>Stämmer inte alls</span><span>Stämmer helt</span></div></div>`;
+}
+function build(){
+  // scenarios
+  $("#scen").innerHTML = SCEN.map((s,i)=>{
+    const a = st.sc[s.id]||{};
+    return `<div class="card" data-sc="${s.id}"><h3>${i+1}. ${esc(s.title)}</h3><p class="sit">${esc(s.sit)}</p>` +
+      Object.keys(s.o).map(k=>`<div class="opt${a.M===k?" isM":""}${a.L===k?" isL":""}" data-opt="${k}"><div class="t"><b>${k}</b>${esc(s.o[k])}</div><div class="tg">`+
+        `<button type="button" data-s="${s.id}" data-o="${k}" data-k="M" aria-pressed="${a.M===k}" aria-label="Mest hjälpsamt: alternativ ${k}"><span class="bx" aria-hidden="true"></span>Mest</button>`+
+        `<button type="button" data-s="${s.id}" data-o="${k}" data-k="L" aria-pressed="${a.L===k}" aria-label="Minst hjälpsamt: alternativ ${k}"><span class="bx" aria-hidden="true"></span>Minst</button></div></div>`).join("") +
+      `<p class="err">Välj ett mest hjälpsamt och ett minst hjälpsamt alternativ.</p></div>`;
+  }).join("");
+  // statements
+  $("#stm").innerHTML = EQ.map(e=>likertHTML(e.id,e.t)).join("");
+  // TEQ
+  $("#teqq").innerHTML = TEQ.map(it=>{
+    let h=`<div class="q" data-q="${it.id}"><p>${esc(it.t)}</p><div class="scale te" role="radiogroup" aria-label="${esc(it.t)}">`;
+    TEQ_LABELS.forEach((w,v)=>{ h+=`<label class="pill" for="${it.id}-${v}"><input type="radio" name="${it.id}" id="${it.id}-${v}" value="${v}"${st.te[it.id]===v?" checked":""}>${w}</label>`; });
+    return h+`</div></div>`;
+  }).join("");
+  // employer
+  $("#emp").innerHTML = DIMS.map(d=>`<div class="card"><h3>${d.id} ${esc(d.name)}</h3>` +
+    d.items.map(it=>likertHTML(it.id,it.t)).join("") +
+    `<div class="konk"><label for="K${d.id}"><b>Konkret</b> (frivillig): ${esc(d.k)}</label><textarea id="K${d.id}" data-ko="${d.id}">${esc(st.ko[d.id]||"")}</textarea></div></div>`).join("");
+  // two choices
+  $("#tv").innerHTML = `<h3>2.7 Två val</h3><p class="muted">Vilket ligger närmast hur det brukar vara hos er?</p>` +
+    TV.map((v,i)=>`<div class="q" data-q="${v.id}"><p><b>${i+1}. ${esc(v.title)}</b></p><div class="choice" role="radiogroup">` +
+      ["A","B"].map(k=>`<label class="pill" for="${v.id}-${k}"><input type="radio" name="${v.id}" id="${v.id}-${k}" value="${k}"${st.tv[v.id]===k?" checked":""}><span><b>${k}</b>${esc(v[k])}</span></label>`).join("") +
+      `</div></div>`).join("");
+}
+
+// ---- Events ----
+document.addEventListener("click",e=>{
+  const b = e.target.closest("button[data-k]");
+  if(b){
+    const s=b.dataset.s,o=b.dataset.o,k=b.dataset.k, other=k==="M"?"L":"M";
+    const a = st.sc[s] = st.sc[s]||{};
+    if(a[k]===o){ delete a[k]; }
+    else { a[k]=o; if(a[other]===o) delete a[other]; }
+    const card = $(`[data-sc="${s}"]`);
+    $$(".opt",card).forEach(r=>{
+      const ok=r.dataset.opt; r.classList.toggle("isM",a.M===ok); r.classList.toggle("isL",a.L===ok);
+      $$("button",r).forEach(x=>x.setAttribute("aria-pressed", String(a[x.dataset.k]===ok)));
+    });
+    card.classList.remove("missing");
+  }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.type==="radio"){
+    if(/^[EA]\d+$/.test(t.name)) st.lk[t.name]=+t.value; else if(/^T\d+$/.test(t.name)) st.te[t.name]=+t.value; else st.tv[t.name]=t.value;
+    const q=t.closest(".q"); if(q) q.classList.remove("missing");
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.ko) st.ko[t.dataset.ko]=t.value;
+  if(t.id==="f-name") st.name=t.value;
+  if(t.id==="f-role") st.role=t.value;
+  if(t.id==="f-company") st.company=t.value;
+});
+$("#start").onclick=()=>go(1);
+$$("[data-next]").forEach(b=>b.onclick=()=>{ if(validate(st.step)) go(st.step+1); });
+$$("[data-back]").forEach(b=>b.onclick=()=>go(st.step-1));
+$("#restart").onclick=()=>{ st=fresh(); $("#f-name").value=$("#f-role").value=$("#f-company").value=""; build(); $("#copied").textContent=""; go(0); };
+$("#copy").onclick=copySummary;
+
+function go(n){
+  st.step=n;
+  $$("section").forEach((s,i)=>s.classList.toggle("on",i===n));
+  const p=$("#progress"); p.hidden = n===0;
+  const titles=["","Scenarier","Påståenden","Empati","Arbetsgivartest","Resultat"];
+  $("#plabel").textContent = n>0 ? `Steg ${n}/5` : "";
+  $("#ptitle").textContent = titles[n];
+  $("#pbar").style.width = (n/5*100)+"%";
+  if(n===5) renderResult();
+  window.scrollTo(0,0); $("#screen").scrollTop=0;
+}
+
+function validate(step){
+  let bad=[];
+  if(step===1){
+    SCEN.forEach(s=>{ const a=st.sc[s.id]||{}; const c=$(`[data-sc="${s.id}"]`); const miss=!(a.M&&a.L&&a.M!==a.L); c.classList.toggle("missing",miss); if(miss) bad.push(c); });
+  } else if(step===2){
+    EQ.forEach(e=>{ const q=$(`[data-q="${e.id}"]`); const miss=!st.lk[e.id]; q.classList.toggle("missing",miss); if(miss) bad.push(q); });
+  } else if(step===3){
+    TEQ.forEach(it=>{ const q=$(`[data-q="${it.id}"]`); const miss=st.te[it.id]===undefined; q.classList.toggle("missing",miss); if(miss) bad.push(q); });
+  } else if(step===4){
+    DIMS.forEach(d=>d.items.forEach(it=>{ const q=$(`[data-q="${it.id}"]`); const miss=!st.lk[it.id]; q.classList.toggle("missing",miss); if(miss) bad.push(q); }));
+    TV.forEach(v=>{ const q=$(`[data-q="${v.id}"]`); const miss=!st.tv[v.id]; q.classList.toggle("missing",miss); if(miss) bad.push(q); });
+  }
+  if(bad.length){ bad[0].scrollIntoView({behavior:"smooth",block:"center"}); return false; }
+  return true;
+}
+
+// ---- Scoring ----
+function lv(id,r){ const v=st.lk[id]; return r ? 6-v : v; }
+function compute(){
+  let sc=0;
+  SCEN.forEach(s=>{ const a=st.sc[s.id]; if(a.M===s.best) sc+=2; else if(a.M===s.next) sc+=1; if(a.L===s.worst) sc+=1; });
+  const scenPct = sc/18*100;
+  const sub = EQSUB.map((n,i)=>{ const sum=EQ.filter(e=>e.sub===i).reduce((t,e)=>t+lv(e.id,e.r),0); return {name:n,pct:(sum-3)/12*100}; });
+  const stSum = EQ.reduce((t,e)=>t+lv(e.id,e.r),0);
+  const stPct = (stSum-9)/36*100;
+  const eqTotal = 0.5*scenPct + 0.5*stPct;
+  const dims = DIMS.map(d=>{ const sum=d.items.reduce((t,it)=>t+lv(it.id,it.r),0); return {id:d.id,name:d.name,pct:(sum-3)/12*100}; });
+  const agSum = DIMS.reduce((t,d)=>t+d.items.reduce((u,it)=>u+lv(it.id,it.r),0),0);
+  const agTotal = (agSum-18)/72*100;
+  return {scenPct,sub,eqTotal,dims,agTotal};
+}
+const R = p => Math.round(p);
+
+// ---- 8-bit faces (16x16 pixel art) ----
+const FACE_FEAT = {
+ ":D":[[4,6],[6,6],[9,6],[11,6],[5,5],[10,5],[4,9],[5,9],[6,9],[7,9],[8,9],[9,9],[10,9],[11,9],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[6,12],[7,12],[8,12],[9,12]],
+ ":)":[[4,5],[5,5],[4,6],[5,6],[10,5],[11,5],[10,6],[11,6],[4,10],[11,10],[5,11],[10,11],[6,12],[7,12],[8,12],[9,12]],
+ ":|":[[4,5],[5,5],[4,6],[5,6],[10,5],[11,5],[10,6],[11,6],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11]],
+ ":(":[[4,6],[5,6],[4,7],[5,7],[10,6],[11,6],[10,7],[11,7],[6,10],[7,10],[8,10],[9,10],[5,11],[10,11],[4,12],[11,12]],
+ "D:":[[4,5],[5,4],[10,4],[11,5],[4,6],[5,6],[10,6],[11,6],[4,7],[5,7],[10,7],[11,7],[6,10],[7,10],[8,10],[9,10],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[5,12],[6,12],[7,12],[8,12],[9,12],[10,12]]
+};
+const FACE_HOLE = {};
+function face(sm){
+  let r="";
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+    const d=Math.hypot(x-7.5,y-7.5);
+    if(d>=6.4&&d<7.6) r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    else if(d<6.4) r+=`<rect x="${x}" y="${y}" width="1" height="1" opacity=".12"/>`;
+  }
+  const hole=(FACE_HOLE[sm]||[]).map(p=>p.join());
+  FACE_FEAT[sm].forEach(([x,y])=>{ if(!hole.includes(x+","+y)) r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; });
+  return `<svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor">${r}</svg><span class="sr">${esc(sm)}</span>`;
+}
+// ---- Analysis ----
+const AREA = {
+ scen:{name:"Scenarier",
+  good:"Du väljer ofta det som faktiskt hjälper i svåra lägen. Teamet upplever troligen att du agerar rätt när det gäller.",
+  bad:"Dina val i scenarierna kan göra att anställda känner sig lite ensamma när det blir jobbigt.",
+  tip:"Läs scenarierna igen och fundera på hur personen i situationen skulle vilja bli bemött, inte bara vad som löser uppgiften."},
+ "Perspektivtagande":{name:"Perspektivtagande",
+  good:"Anställda upplever troligen att du försöker förstå hur de tänker innan du bedömer.",
+  bad:"Anställda kan uppleva att beslut fattas utan att någon frågat hur de ser på saken.",
+  tip:"Fråga \"hur ser du på det här?\" innan du bestämmer något som påverkar någon annan."},
+ "Medkänsla i handling":{name:"Medkänsla i handling",
+  good:"Teamet märker troligen att du gör något konkret när någon har det tungt, inte bara säger att du bryr dig.",
+  bad:"Anställda kan känna att det är upp till dem själva att lösa det när livet krånglar.",
+  tip:"När någon har det tungt, erbjud en konkret sak: flytta en deadline, ta över en uppgift eller boka en kort avstämning."},
+ "Lugn under press":{name:"Lugn under press",
+  good:"Du upplevs troligen som stabil när det brinner, och det gör att folk vågar säga till om problem.",
+  bad:"Anställda kan bli försiktiga med att ta upp problem när det är stressigt, eftersom stämningen kan bli spänd.",
+  tip:"Ta en paus innan du svarar när du är stressad, och be teamet säga till om tonen blir hård."},
+ "2.1":{name:"Tydliga förväntningar",
+  good:"Anställda vet troligen vad som förväntas av dem och vad som går först.",
+  bad:"Anställda kan få gissa sig till vad som är viktigast, särskilt nya.",
+  tip:"Skriv ner vad en nyanställd ska kunna efter en vecka och en månad, och hur ni prioriterar när det brinner."},
+ "2.2":{name:"Arbetsbelastning",
+  good:"Arbetsbelastningen upplevs troligen som rimlig och verktygen finns på plats.",
+  bad:"Anställda kan uppleva att jobbet inte går att hinna inom arbetstid.",
+  tip:"Följ upp ärendekö och övertid varje månad och fråga teamet var det tar stopp."},
+ "2.3":{name:"Psykologisk trygghet",
+  good:"Folk vågar troligen säga att de gjort fel eller ställa \"dumma\" frågor.",
+  bad:"Anställda kan hålla inne med misstag och frågor för att det känns riskabelt.",
+  tip:"Berätta om egna misstag och tacka högt när någon säger till om ett fel."},
+ "2.4":{name:"Självständighet",
+  good:"Anställda känner troligen att de får ta eget ansvar, med stöd när det behövs.",
+  bad:"Anställda kan uppleva sig detaljstyrda eller lämnade ensamma.",
+  tip:"Bestäm tillsammans med teamet vad de får avgöra själva och när du vill vara med."},
+ "2.5":{name:"Lärande för juniorer",
+  good:"Juniorer får troligen tid, stöd och chans att utvecklas hos er.",
+  bad:"Juniorer kan känna att de förväntas lära sig allt själva vid sidan av jobbet.",
+  tip:"Ge varje ny en fadder med avsatt tid och boka 1:1 varje vecka första månaden."},
+ "2.6":{name:"Rättvisa och trygghet",
+  good:"Anställda upplever troligen att alla behandlas lika och att otrevligheter tas på allvar.",
+  bad:"Anställda kan vara osäkra på vart de ska vända sig om något går snett mellan kollegor.",
+  tip:"Se till att rutinen mot kränkande särbehandling finns nedskriven och att alla vet var den ligger."}
+};
+const SC_WORST_M = {
+ S1:"När någon tystnade valde du att vänta. Den som mår dåligt kan uppleva att ingen märker något.",
+ S2:"Efter ett misstag valde du att skärpa reglerna för alla. Teamet kan bli tystare om fel nästa gång.",
+ S3:"När någon hade det tungt privat valde du ett ganska passivt stöd. Personen kan bli ensam med stressen.",
+ S4:"I konflikten valde du att separera dom inblandade. Det kan kännas som ett straff, och konflikten finns kvar.",
+ S5:"När någon ifrågasatte din plan stängde du diskussionen. Teamet kan sluta säga emot, även när dom har rätt.",
+ S6:"En överväldigad nyanställd fick fler krav. Det kan öka pressen istället för att minska den."
+};
+const SC_BEST = {
+ S1:"att erbjuda avlastning utan krav på förklaring", S2:"att tacka för ärligheten och gå igenom felet tillsammans",
+ S3:"att fråga vad personen själv behöver", S4:"att höra båda sidor först",
+ S5:"att vara nyfiken på kritiken", S6:"att fråga vad som är rörigast och minska belastningen"
+};
+const TV_NOTE = {
+ V1:{A:"En pressad vecka går leverans före lärande. Juniorer kan känna att dom förväntas klara sig själva just när det är tuffast.",
+     B:"Ni ger juniorer tid att förstå även när det är pressat. Det brukar uppskattas mycket."},
+ V2:{A:"Juniorer får försöka själva först. Bra för att växa, så länge det är tydligt när man ska be om hjälp.",
+     B:"Juniorer får hjälp direkt. Tryggt, men se till att dom också får chansen att lösa saker själva."},
+ V3:{A:"Ni stannar upp och går igenom vad som hände. Det gör det lättare att säga till om fel.",
+     B:"Ni åtgärdar först och går igenom sen. Se till att genomgången faktiskt blir av."}
+};
+function analyze(c){
+  const areas = [{k:"scen",pct:c.scenPct}].concat(c.sub.map(x=>({k:x.name,pct:x.pct})), c.dims.map(x=>({k:x.id,pct:x.pct})));
+  const strengths = areas.filter(a=>a.pct>=70).sort((a,b)=>b.pct-a.pct).slice(0,4).map(a=>AREA[a.k].good);
+  const issues = areas.filter(a=>a.pct<50).sort((a,b)=>a.pct-b.pct).map(a=>AREA[a.k].bad);
+  const tips = areas.filter(a=>a.pct<70).sort((a,b)=>a.pct-b.pct).slice(0,3).map(a=>`${AREA[a.k].name}: ${AREA[a.k].tip}`);
+  const notes = [];
+  SCEN.forEach(s=>{ const a=st.sc[s.id];
+    if(a.M===s.worst) notes.push(SC_WORST_M[s.id]);
+    if(a.L===s.best) notes.push(`I "${s.title}" tyckte du att det var minst hjälpsamt ${SC_BEST[s.id]}. Det är ofta just det anställda uppskattar mest.`);
+  });
+  const stPct = (c.sub.reduce((t,x)=>t+x.pct,0))/3;
+  if(stPct - c.scenPct >= 30) notes.push("Du beskriver dig själv som mer lyhörd i påståendena än dina val i scenarierna visar. Anställda märker oftast handlingarna mer än avsikterna.");
+  const vals = Object.values(st.lk); if(vals.length && vals.every(v=>v===vals[0])) notes.push("Alla påståenden fick samma svar. Det gör bilden osäker, så prata gärna igenom några av dom.");
+  const emptyK = DIMS.filter(d=>!(st.ko[d.id]||"").trim()).length;
+  if(emptyK>=4) notes.push(`${emptyK} av 6 konkreta frågor lämnades tomma. Exempel säger ofta mer än kryss, så dom är bra att ta upp i intervjun.`);
+  const tp=teqPct(teqScore());
+  if(tp>=75) notes.push(`I empatitestet (TEQ) hamnade du högre än ${tp} % av forskningsgruppen. Det talar för att du lätt känner med andra.`);
+  else if(tp<25) notes.push("I empatitestet (TEQ) hamnade du lägre än de flesta i forskningsgruppen. Teamet kan uppleva att du har svårt att känna in hur dom mår.");
+  TV.forEach(v=>{ const k=st.tv[v.id]; if(k) notes.push(TV_NOTE[v.id][k]); });
+  return {strengths,issues,tips,notes};
+}
+function analysisHTML(a){
+  const ul = (arr,empty)=> arr.length ? `<ul class="an">${arr.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>` : `<p class="muted">${esc(empty)}</p>`;
+  return `<div class="card" id="analys"><h2>Analys</h2><p class="muted">En automatisk tolkning av svaren. Det är en gissning om hur teamet kan uppleva dig, inte en sanning.</p>`+
+    `<h3>Det anställda troligen uppskattar</h3>${ul(a.strengths,"Inget område sticker ut som en tydlig styrka den här gången.")}`+
+    `<h3 class="lv-r">Det som kan skava</h3>${ul(a.issues,"Inget område hamnar under 50 %. Bra!")}`+
+    `<h3 class="lv-a">Att jobba på</h3>${ul(a.tips,"Alla områden ligger på 70 % eller mer. Fortsätt fråga teamet hur dom upplever det.")}`+
+    `<h3>Om dina val</h3>${ul(a.notes,"Inga särskilda kommentarer.")}</div>`;
+}
+function lvl(sm){ return sm===":D"||sm===":)" ? "lv-g" : sm===":|" ? "lv-a" : "lv-r"; }
+function card(id,title,pct,verd,rows,extra){
+  const sm=smiley(pct);
+  return `<div class="card rc" id="${id}"><h2>${title}</h2><div class="smile ${lvl(sm)}" id="${id}-smiley">${face(sm)}</div><div class="pct ${lvl(sm)}" id="${id}-pct">${R(pct)}%</div>`+
+    `<p class="verdict">${esc(verd[sm])}</p><div class="rows">`+
+    rows.map(r=>`<div><span class="sm ${lvl(smiley(r.pct))}">${face(smiley(r.pct))}</span><span class="nm">${esc(r.name)}</span><span class="pc">${R(r.pct)}%</span></div>`).join("")+`</div>${extra||""}</div>`;
+}
+function teqCurve(score,pct){
+  const W=600,X0=30,X1=570,top=50,base=170, xs=v=>X0+(X1-X0)*v/64;
+  const dens=v=>Math.exp(-0.5*Math.pow((v-TEQ_MEAN)/TEQ_SD,2));
+  const ys=v=>base-(base-top-20)*dens(v);
+  const pts=[]; for(let v=0;v<=64;v+=0.5) pts.push([xs(v),ys(v)]);
+  const line=pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
+  const cl=Math.max(0,Math.min(64,score));
+  const fp=pts.filter((q,i)=>i*0.5<=cl).map(q=>q[0].toFixed(1)+","+q[1].toFixed(1));
+  fp.push(xs(cl).toFixed(1)+","+ys(cl).toFixed(1));
+  const area=`${xs(0)},${base} `+fp.join(" ")+` ${xs(cl).toFixed(1)},${base}`;
+  const cls = pct>=60?"lv-g":pct>=30?"lv-a":"lv-r";
+  const mx=xs(cl), left=mx>W-120;
+  const lab=`<text class="${cls}" x="${(left?mx-8:mx+8).toFixed(1)}" y="${top-6}" font-size="26" text-anchor="${left?"end":"start"}">DU: ${score}</text>`;
+  const mxm=xs(TEQ_MEAN);
+  const mleft = !(mx<mxm && mxm-mx<140);
+  const mlab=`<text x="${(mxm+(mleft?-6:6)).toFixed(1)}" y="${base-(base-top-20)-4-(Math.abs(mxm-mx)<110?0:0)}" font-size="22" text-anchor="${mleft?"end":"start"}" opacity=".9">SNITT 44,5</text>`;
+  let ticks=""; [0,16,32,48,64].forEach(v=>{ ticks+=`<line x1="${xs(v)}" y1="${base}" x2="${xs(v)}" y2="${base+6}" stroke="currentColor" stroke-width="2"/><text x="${xs(v)}" y="${base+27}" font-size="22" text-anchor="middle">${v}</text>`; });
+  return `<svg id="teq-curve" viewBox="0 0 ${W} 220" role="img" aria-label="Normalfördelning för TEQ med din placering ${score} av 64" style="color:var(--g)">`+
+   `<polygon points="${area}" fill="rgba(65,255,90,.18)"/>`+
+   `<line x1="${X0}" y1="${base}" x2="${X1}" y2="${base}" stroke="currentColor" stroke-width="2"/>`+ticks+
+   `<polyline points="${line}" fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px rgba(65,255,90,.8))"/>`+
+   `<line x1="${mxm}" y1="${top}" x2="${mxm}" y2="${base}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>`+
+   `<line class="${cls}" x1="${mx}" y1="${top}" x2="${mx}" y2="${base}" stroke="currentColor" stroke-width="4" style="filter:drop-shadow(0 0 3px currentColor)"/>`+
+   lab+mlab+
+   `<text x="${X0}" y="214" font-size="22" text-anchor="start" opacity=".85">‹ lägre</text><text x="${X1}" y="214" font-size="22" text-anchor="end" opacity=".85">högre ›</text>`+
+   `</svg>`;
+}
+function teqCard(){
+  const sc=teqScore(), p=teqPct(sc), cls=p>=60?"lv-g":p>=30?"lv-a":"lv-r";
+  const verd = p>=75?"Du skattar dig själv som mer empatisk än de flesta.":p>=40?"Du ligger runt mitten, ungefär som de flesta.":"Du skattar dig själv som mindre empatisk än de flesta.";
+  return `<div class="card rc" id="teq"><h2>Empati (TEQ)</h2>`+
+   `<div class="teq-big ${cls}"><span id="teq-score">${sc}</span> / 64</div>`+
+   `<p class="teq-sub">Högre än <span id="teq-pct">${p}</span> % av forskningsgruppen</p>`+
+   teqCurve(sc,p)+
+   `<p class="verdict">${esc(verd)}</p>`+
+   `<p class="tnote">Norm: Spreng m.fl. (2009).</p></div>`;
+}
+const GALLUP=[["Sverige",25],["Globalt",20],["Europa",12]];
+function gallupBox(){
+  return `<div class="ref"><h3>Som jämförelse</h3>`+
+   GALLUP.map(g=>`<div class="br"><span class="l">${g[0]}</span><span class="tr"><i style="width:${g[1]}%"></i></span><span class="v">${g[1]} %</span></div>`).join("")+
+   `<p class="cap">Andel anställda som är engagerade på jobbet (Gallup, State of the Global Workplace 2026).</p>`+
+   `<p>Enligt Gallup beror ungefär 70 % av ett teams engagemang på chefen.</p></div>`;
+}
+function renderResult(){
+  const c=compute();
+  $("#res").innerHTML =
+    card("eq","EQ",c.eqTotal,VERD_EQ,[{name:"Scenarier",pct:c.scenPct}].concat(c.sub)) +
+    teqCard() +
+    card("ag","Arbetsgivare",c.agTotal,VERD_AG,c.dims.map(d=>({name:d.id+" "+d.name,pct:d.pct})),gallupBox()) +
+    analysisHTML(analyze(c));
+  $("#summary").value = buildSummary(c);
+  const overall=smiley((c.eqTotal+c.agTotal)/2);
+  setTimeout(()=>{ window.__sfx && window.__sfx[overall] && window.__sfx[overall](); },250);
+}
+
+function buildSummary(c){
+  const L=[]; const line=(n,p)=>`${n}: ${R(p)}% ${smiley(p)}`;
+  const d=new Date(); const date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  L.push("B.A.S.O.S. (Bedömning Av Sympati Och Styrning)");
+  L.push("Namn: "+(st.name||"-")); L.push("Roll: "+(st.role||"-")); L.push("Företag: "+(st.company||"-")); L.push("Datum: "+date); L.push("");
+  L.push("RESULTAT");
+  L.push(line("EQ totalt",c.eqTotal));
+  L.push("  "+line("Scenarier",c.scenPct));
+  c.sub.forEach(s=>L.push("  "+line(s.name,s.pct)));
+  { const ts=teqScore(), tp=teqPct(ts); L.push(`Empati (TEQ): ${ts}/64, högre än ${tp} % av forskningsgruppen (Spreng m.fl. 2009)`); }
+  L.push(line("Arbetsgivare totalt",c.agTotal));
+  c.dims.forEach(x=>L.push("  "+line(x.id+" "+x.name,x.pct)));
+  L.push(""); L.push("SVAR DEL 1.1 SCENARIER");
+  SCEN.forEach(s=>{ const a=st.sc[s.id]; L.push(`${s.id} ${s.title}: Mest hjälpsamt ${a.M}, Minst hjälpsamt ${a.L}`); });
+  L.push(""); L.push("SVAR DEL 1.2 PÅSTÅENDEN (1-5)");
+  EQ.forEach(e=>L.push(`${e.id} ${e.t} => ${st.lk[e.id]}`));
+  L.push(""); L.push("SVAR DEL 1.3 EMPATI (0-4)");
+  TEQ.forEach(it=>L.push(`${it.id} ${it.t} => ${st.te[it.id]}`));
+  L.push(""); L.push("SVAR DEL 2 ARBETSGIVARTEST (1-5)");
+  DIMS.forEach(dm=>{
+    L.push(`${dm.id} ${dm.name}`);
+    dm.items.forEach(it=>L.push(`  ${it.id} ${it.t} => ${st.lk[it.id]}`));
+    L.push(`  Konkret: ${dm.k}`); L.push(`  Svar: ${(st.ko[dm.id]||"").trim()||"(inget svar)"}`);
+  });
+  L.push(""); L.push("2.7 TVÅ VAL");
+  TV.forEach(v=>L.push(`${v.title}: ${st.tv[v.id]} (${v[st.tv[v.id]]})`));
+  const an=analyze(c), sec=(h,arr)=>{ L.push(""); L.push(h); (arr.length?arr:["-"]).forEach(t=>L.push("- "+t)); };
+  L.push(""); L.push("ANALYS (automatisk tolkning, inte en sanning)");
+  sec("Det anställda troligen uppskattar:",an.strengths); sec("Det som kan skava:",an.issues); sec("Att jobba på:",an.tips); sec("Om valen:",an.notes);
+  return L.join("\n");
+}
+
+function copySummary(){
+  const ta=$("#summary"), msg=$("#copied"), txt=ta.value;
+  const fallback=()=>{ ta.focus(); ta.select(); ta.setSelectionRange(0,txt.length); let ok=false; try{ok=document.execCommand("copy");}catch(_){} msg.textContent= ok?"Kopierat!":"Markera texten och kopiera själv."; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>{msg.textContent="Kopierat!";},fallback);
+  } else fallback();
+}
+
+build(); go(0);
+
+// ---- CRT extras: boot log, clock, sound ----
+(function(){
+  const lines=["B.A.S.O.S. BIOS v1.0 ............. OK","LADDAR SCENARIER ............ 6/6","LADDAR PÅSTÅENDEN ........... 27/27","LADDAR TEQ (SPRENG 2009) ....... 16/16","LÄGE: ENDAST LÄSNING AV ER ÄRLIGHET","MINNE: INGET SPARAS, INGET SKICKAS","> REDO."];
+  const full=lines.join("\n"), el=$("#bootlog"); let i=0, t=null;
+  const done=()=>{ if(t){clearInterval(t);t=null;} el.textContent=full; };
+  el.addEventListener("click",done);
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ done(); }
+  else { t=setInterval(()=>{ i+=2; if(i>=full.length) done(); else el.textContent=full.slice(0,i)+"█"; },30); }
+  const clk=$("#clock");
+  const tick=()=>{ const d=new Date(); clk.textContent=d.toLocaleDateString("sv-SE")+" "+d.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"}); };
+  tick(); setInterval(tick,15000);
+  // ---- 8-bit sound ----
+  let on=true, ac=null;
+  const notes=(seq,type,vol)=>{ if(!on) return; try{
+    if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==="suspended") ac.resume();
+    let t=ac.currentTime+0.01;
+    seq.forEach(([f,d])=>{
+      if(f){ const o=ac.createOscillator(), g=ac.createGain();
+        o.type=type||"square"; o.frequency.value=f;
+        g.gain.setValueAtTime(vol||.035,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d+.02); }
+      t+=d;
+    });
+  }catch(_){} };
+  const SFX={
+    tick:()=>notes([[1760,.03]]),
+    check:()=>notes([[988,.035],[1319,.05]]),
+    uncheck:()=>notes([[1319,.035],[988,.05]]),
+    next:()=>notes([[523,.06],[784,.09]]),
+    back:()=>notes([[784,.06],[523,.09]]),
+    err:()=>notes([[150,.12],[110,.2]],"sawtooth",.03),
+    copy:()=>notes([[1047,.05],[1568,.08]]),
+    ":D":()=>notes([[523,.09],[659,.09],[784,.09],[1047,.12],[0,.05],[784,.08],[1047,.3]]),
+    ":)":()=>notes([[523,.1],[659,.1],[784,.22]]),
+    ":|":()=>notes([[440,.16],[0,.06],[440,.22]],"triangle",.06),
+    ":(":()=>notes([[523,.14],[440,.14],[349,.3]],"triangle",.06),
+    "D:":()=>notes([[392,.18],[370,.18],[349,.18],[330,.5]],"sawtooth",.03)
+  };
+  window.__sfx=SFX;
+  const snd=$("#snd"); snd.textContent="LJUD: PÅ";
+  snd.addEventListener("click",()=>{ on=!on; snd.textContent="LJUD: "+(on?"PÅ":"AV"); if(on) SFX.check(); });
+  document.addEventListener("click",e=>{
+    const t=e.target;
+    if(t.closest("#snd")) return;
+    const k=t.closest("button[data-k]");
+    if(k){ setTimeout(()=>{ k.getAttribute("aria-pressed")==="true"?SFX.check():SFX.uncheck(); },0); return; }
+    if(t.closest("label.pill") && t.tagName==="INPUT"){ SFX.tick(); return; }
+    if(t.closest("#start")){ SFX.next(); return; }
+    const nx=t.closest("[data-next]");
+    if(nx){ const before=st.step; setTimeout(()=>{ if(st.step===before) SFX.err(); else if(st.step!==5) SFX.next(); },0); return; }
+    if(t.closest("[data-back]")){ SFX.back(); return; }
+    if(t.closest("#copy,#restart,#savefile")){ SFX.copy(); return; }
+  },true);
+})();
+// ---- Save result as file (only when opened from a file, e.g. USB) ----
+(function(){
+  const b=$("#savefile"); if(!b) return;
+  if(location.protocol!=="file:"){ b.style.display="none"; return; }
+  b.addEventListener("click",()=>{
+    const d=new Date(), date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const who=(st.company||st.name||"").toLowerCase().replace(/[åä]/g,"a").replace(/ö/g,"o").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
+    const name="BASOS-resultat-"+(who?who+"-":"")+date+".txt";
+    try{
+      const blob=new Blob(["﻿"+$("#summary").value.replace(/\n/g,"\r\n")],{type:"text/plain;charset=utf-8"});
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+      document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000);
+      $("#copied").textContent="Sparat som "+name+" i mappen Hämtade filer.";
+    }catch(_){ $("#copied").textContent="Kunde inte spara. Kopiera texten istället."; }
+  });
+})();
+// ---- Save the result page as a standalone HTML file ----
+(function(){
+  const b=$("#savepage"); if(!b) return;
+  if(location.protocol!=="file:"){ b.style.display="none"; return; }
+  b.addEventListener("click",()=>{
+    const d=new Date(), date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const who=(st.company||st.name||"").toLowerCase().replace(/[åä]/g,"a").replace(/ö/g,"o").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
+    const name="BASOS-svarssida-"+(who?who+"-":"")+date+".html";
+    const css=[...document.querySelectorAll("style")].map(x=>x.outerHTML).join("\n");
+    const fix='<style>html,body{height:auto!important;overflow:auto!important}#crt{position:relative!important;inset:auto!important;margin:18px}#screen{position:relative!important;overflow:visible!important}main{padding-bottom:30px}.meta{color:var(--g2)}</style>';
+    const meta=[["Namn",st.name],["Roll",st.role],["Företag",st.company],["Datum",date]].filter(x=>x[1]).map(x=>esc(x[0])+": "+esc(x[1])).join(" · ");
+    const html='<!DOCTYPE html>\n<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>B.A.S.O.S. svarssida</title>'+css+fix+'</head><body><div id="crt"><div id="screen"><main>'+
+      '<h1>B.A.S.O.S.</h1><p class="meta">Bedömning Av Sympati Och Styrning</p><p class="meta">'+meta+'</p>'+
+      '<div class="big">'+$("#res").innerHTML+'</div><p class="note">Resultatet är ett samtalsunderlag, inte ett vetenskapligt test.</p>'+
+      '</main></div><div class="ov scan"></div><div class="ov vig"></div></div></body></html>';
+    try{
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"})); a.download=name;
+      document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000);
+      $("#copied").textContent="Sparat som "+name+" i mappen Hämtade filer.";
+    }catch(_){ $("#copied").textContent="Kunde inte spara sidan."; }
+  });
+})();
+</script>
+</body>
+</html>
