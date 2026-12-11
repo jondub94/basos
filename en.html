@@ -53,15 +53,16 @@ section{display:none}
 section.on{display:block}
 #bootlog{margin:0 0 16px;white-space:pre-wrap;font:inherit;font-size:20px;line-height:1.25;color:var(--g2);cursor:pointer;min-height:7.5em;word-break:break-word}
 label.f{display:block;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
-input[type=text],textarea{width:100%;padding:10px 12px;border:2px solid var(--gd);border-radius:0;background:transparent;color:var(--g);font:inherit;text-shadow:var(--glow);caret-color:var(--g)}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 10px rgba(65,255,90,.3)}
+input[type=text],input[type=email],textarea{width:100%;padding:10px 12px;border:2px solid var(--gd);border-radius:0;background:transparent;color:var(--g);font:inherit;text-shadow:var(--glow);caret-color:var(--g)}
+input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 10px rgba(65,255,90,.3)}
 button:focus-visible,.pill:focus-within{outline:2px dashed var(--g);outline-offset:2px}
 textarea{min-height:84px;resize:vertical}
 .btn{appearance:none;border:2px solid var(--g);background:transparent;color:var(--g);font:inherit;text-transform:uppercase;letter-spacing:.08em;padding:8px 22px;min-height:48px;border-radius:0;cursor:pointer;text-shadow:var(--glow);box-shadow:0 0 10px rgba(65,255,90,.3)}
 .btn::before{content:"▶ "}
 .btn.sec{border-color:var(--gd);box-shadow:none}
 .btn.sec::before{content:"◀ "}
-#restart::before,#copy::before,#savefile::before,#savepage::before{content:"> "}
+#restart::before,#copy::before,#savefile::before,#savepage::before,#mailres::before{content:"> "}
+.mailrow input{flex:1 1 220px;width:auto}
 .btn:hover{background:var(--g);color:var(--bg);text-shadow:none}
 .btn.sec:hover{border-color:var(--g)}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
@@ -236,6 +237,7 @@ textarea{min-height:84px;resize:vertical}
     <div class="card">
       <h2>Copy results</h2>
       <p>Please send this to me before the interview and we can talk about it there.</p>
+      <label class="f" for="mailto">Mail results to</label><div class="row-btns mailrow"><input type="email" id="mailto" autocomplete="email" inputmode="email"><button class="btn" id="mailres">Mail results</button></div>
       <div class="row-btns"><button class="btn" id="copy">Copy results</button><button class="btn" id="savefile">Save results</button><button class="btn" id="savepage">Save results page</button><button class="btn sec" id="restart">Start over</button></div>
       <div class="ok" id="copied" role="status"></div>
       <textarea id="summary" readonly aria-label="Summary"></textarea>
@@ -452,8 +454,9 @@ document.addEventListener("input",e=>{
 $("#start").onclick=()=>go(1);
 $$("[data-next]").forEach(b=>b.onclick=()=>{ if(validate(st.step)) go(st.step+1); });
 $$("[data-back]").forEach(b=>b.onclick=()=>go(st.step-1));
-$("#restart").onclick=()=>{ st=fresh(); $("#f-name").value=$("#f-role").value=$("#f-company").value=""; build(); $("#copied").textContent=""; go(0); };
+$("#restart").onclick=()=>{ st=fresh(); $("#f-name").value=$("#f-role").value=$("#f-company").value=""; build(); $("#copied").textContent=""; $("#mailto").value=""; go(0); };
 $("#copy").onclick=copySummary;
+$("#mailres").onclick=mailResults;
 
 function go(n){
   st.step=n;
@@ -713,6 +716,18 @@ function copySummary(){
     navigator.clipboard.writeText(txt).then(()=>{msg.textContent="Copied!";},fallback);
   } else fallback();
 }
+function mailResults(){
+  const ta=$("#summary"), msg=$("#copied"), box=$("#mailto"), txt=ta.value, addr=box.value.trim();
+  if(!/^[^\s@,;?&]+@[^\s@,;?&]+\.[^\s@,;?&]+$/.test(addr)){ msg.textContent="Write an email address first."; box.focus(); return; }
+  const subject="B.A.S.O.S. results"+(st.name?" - "+st.name:"");
+  const url="mailto:"+addr+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent("The full B.A.S.O.S. results are copied to your clipboard. Paste them here (Ctrl+V or Cmd+V).");
+  const ok=()=>{ msg.textContent="Results copied. Paste them into the email that opened."; location.href=url; };
+  const fail=()=>{ msg.textContent="Couldn't copy automatically. Copy the text below and paste it into the email."; ta.focus(); ta.select(); ta.setSelectionRange(0,txt.length); location.href=url; };
+  const fallback=()=>{ ta.focus(); ta.select(); ta.setSelectionRange(0,txt.length); let done=false; try{done=document.execCommand("copy");}catch(_){} if(done) ok(); else fail(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok,fail);
+  } else fallback();
+}
 
 build(); go(0);
 
@@ -768,7 +783,7 @@ build(); go(0);
     const nx=t.closest("[data-next]");
     if(nx){ const before=st.step; setTimeout(()=>{ if(st.step===before) SFX.err(); else if(st.step!==5) SFX.next(); },0); return; }
     if(t.closest("[data-back]")){ SFX.back(); return; }
-    if(t.closest("#copy,#restart,#savefile,#savepage")){ SFX.copy(); return; }
+    if(t.closest("#copy,#restart,#savefile,#savepage,#mailres")){ SFX.copy(); return; }
   },true);
 })();
 // ---- Save result as file (only when opened from a file, e.g. USB) ----
